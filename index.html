@@ -50,7 +50,8 @@
       {
         entrypoint: "app.py",
         files: {
-          "app.py": { url: "./app.py" },
+          // ?v=waktu agar browser selalu mengambil app.py terbaru (tidak pakai cache lama)
+          "app.py": { url: "./app.py?v=" + Date.now() },
         },
         // Folder /mnt disimpan ke IndexedDB → data tetap ada walau halaman di-refresh
         idbfsMountpoints: ["/mnt"],
