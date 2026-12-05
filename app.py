@@ -114,7 +114,7 @@ def normalisasi_import(baris):
 
 
 # ---------------------------------------------------------------------------
-# Tema Material 3 (sage, kalem) + animasi
+# Tema Material 3 (burgundy, kalem) + animasi
 # ---------------------------------------------------------------------------
 st.markdown(
     """
@@ -122,14 +122,14 @@ st.markdown(
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root{
-  --md-primary:#4A6B5D; --md-on-primary:#FFFFFF;
-  --md-primary-container:#CDE9DA; --md-on-primary-container:#0B2A20;
-  --md-secondary-container:#DCE7E0; --md-on-secondary-container:#18241F;
+  --md-primary:#8C3A4B; --md-on-primary:#FFFFFF;
+  --md-primary-container:#FFD9DE; --md-on-primary-container:#3B0715;
+  --md-secondary-container:#F5DDE0; --md-on-secondary-container:#2C1519;
   --md-tertiary-container:#F4E3C6; --md-on-tertiary-container:#3D2E12;
   --md-error:#B3261E; --md-error-container:#FADAD5; --md-on-error-container:#410E0B;
-  --md-surface:#F6FAF6; --md-surface-low:#F0F4F0; --md-surface-c:#EAEFEA; --md-surface-high:#E4E9E4;
-  --md-on-surface:#181D1A; --md-on-surface-variant:#424945;
-  --md-outline:#727973; --md-outline-variant:#C2C9C3;
+  --md-surface:#FFF8F7; --md-surface-low:#FCF0F1; --md-surface-c:#F6E9EA; --md-surface-high:#F0E3E4;
+  --md-on-surface:#22191A; --md-on-surface-variant:#524345;
+  --md-outline:#847375; --md-outline-variant:#D7C1C3;
   --ease:cubic-bezier(.2,0,0,1);
 }
 
@@ -176,7 +176,7 @@ header[data-testid="stHeader"]{ background:transparent; }
   color:var(--md-on-surface-variant); background:transparent;
   transition:background-color .3s var(--ease), color .3s var(--ease), transform .15s var(--ease);
 }
-.stTabs [data-baseweb="tab"]:hover{ background:rgba(74,107,93,.08); }
+.stTabs [data-baseweb="tab"]:hover{ background:rgba(140,58,75,.08); }
 .stTabs [data-baseweb="tab"]:active{ transform:scale(.97); }
 .stTabs [data-baseweb="tab"][aria-selected="true"]{
   background:var(--md-primary-container); color:var(--md-on-primary-container);
@@ -202,7 +202,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]{ animation:m3-fade .35s var(--ea
   transition:box-shadow .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
 }
 [data-baseweb="input"]:focus-within, [data-baseweb="select"] > div:focus-within, [data-baseweb="textarea"]:focus-within{
-  box-shadow:0 0 0 3px rgba(74,107,93,.22); background:#fff !important;
+  box-shadow:0 0 0 3px rgba(140,58,75,.22); background:#fff !important;
 }
 [data-testid="stNumberInputContainer"]{ border-radius:14px; }
 label p{ font-weight:500; color:var(--md-on-surface-variant); }
@@ -214,14 +214,14 @@ label p{ font-weight:500; color:var(--md-on-surface-variant); }
   transition:background-color .25s var(--ease), box-shadow .25s var(--ease), transform .12s var(--ease);
 }
 .stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover{
-  background:rgba(74,107,93,.08); border-color:var(--md-outline); color:var(--md-primary);
+  background:rgba(140,58,75,.08); border-color:var(--md-outline); color:var(--md-primary);
 }
 .stButton > button:active, .stDownloadButton > button:active, [data-testid="stFormSubmitButton"] > button:active{ transform:scale(.97); }
 button[kind="primary"], button[kind="primaryFormSubmit"]{
   background:var(--md-primary) !important; color:var(--md-on-primary) !important; border:none !important;
 }
 button[kind="primary"]:hover, button[kind="primaryFormSubmit"]:hover{
-  box-shadow:0 1px 3px rgba(0,0,0,.18), 0 2px 8px rgba(74,107,93,.25);
+  box-shadow:0 1px 3px rgba(0,0,0,.18), 0 2px 8px rgba(140,58,75,.25);
 }
 
 /* ---------- Metrik ---------- */
@@ -541,7 +541,7 @@ with tab_ringkas:
 
         st.markdown("##### Nilai stok per kategori")
         per_kat = df.groupby("kategori", as_index=True)["nilai_stok"].sum().sort_values(ascending=False)
-        st.bar_chart(per_kat, color="#4A6B5D", height=260, x_label="", y_label="Rp")
+        st.bar_chart(per_kat, color="#8C3A4B", height=260, x_label="", y_label="Rp")
 
         st.markdown("##### 5 barang dengan nilai stok tertinggi")
         top = df.sort_values("nilai_stok", ascending=False).head(5)[["nama", "kategori", "jumlah", "nilai_stok"]]

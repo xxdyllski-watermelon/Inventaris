@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6FAF6" />
+  <meta name="theme-color" content="#FFF8F7" />
   <title>Inventaris Barang</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
   <style>
-    html, body { margin: 0; background: #F6FAF6; }
+    html, body { margin: 0; background: #FFF8F7; }
     /* Layar pemuatan bergaya Material 3 */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-      background: #F6FAF6; color: #424945;
+      background: #FFF8F7; color: #524345;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       transition: opacity .45s cubic-bezier(.2,0,0,1);
     }
     #splash.hide { opacity: 0; pointer-events: none; }
     #splash .logo {
-      width: 72px; height: 72px; border-radius: 22px; background: #CDE9DA;
+      width: 72px; height: 72px; border-radius: 22px; background: #FFD9DE;
       display: grid; place-items: center; font-size: 36px;
       animation: breathe 1.8s ease-in-out infinite;
     }
-    #splash .track { width: 180px; height: 4px; border-radius: 4px; background: #DCE7E0; overflow: hidden; }
+    #splash .track { width: 180px; height: 4px; border-radius: 4px; background: #F5DDE0; overflow: hidden; }
     #splash .track span {
-      display: block; width: 40%; height: 100%; border-radius: 4px; background: #4A6B5D;
+      display: block; width: 40%; height: 100%; border-radius: 4px; background: #8C3A4B;
       animation: slide 1.2s cubic-bezier(.4,0,.2,1) infinite;
     }
-    #splash b { color: #181D1A; font-size: 1.05rem; }
+    #splash b { color: #22191A; font-size: 1.05rem; }
     #splash small { font-size: .82rem; opacity: .8; text-align: center; padding: 0 24px; }
     @keyframes breathe { 50% { transform: scale(1.06); } }
     @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
@@ -56,10 +56,10 @@
         idbfsMountpoints: ["/mnt"],
         streamlitConfig: {
           "theme.base": "light",
-          "theme.primaryColor": "#4A6B5D",
-          "theme.backgroundColor": "#F6FAF6",
-          "theme.secondaryBackgroundColor": "#EAEFEA",
-          "theme.textColor": "#181D1A",
+          "theme.primaryColor": "#8C3A4B",
+          "theme.backgroundColor": "#FFF8F7",
+          "theme.secondaryBackgroundColor": "#F6E9EA",
+          "theme.textColor": "#22191A",
           "client.toolbarMode": "viewer",
         },
       },
