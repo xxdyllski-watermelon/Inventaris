@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6FAF6" />
+  <title>Inventaris Barang</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css" />
+  <style>
+    html, body { margin: 0; background: #F6FAF6; }
+    /* Layar pemuatan bergaya Material 3 */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #F6FAF6; color: #424945;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .45s cubic-bezier(.2,0,0,1);
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash .logo {
+      width: 72px; height: 72px; border-radius: 22px; background: #CDE9DA;
+      display: grid; place-items: center; font-size: 36px;
+      animation: breathe 1.8s ease-in-out infinite;
+    }
+    #splash .track { width: 180px; height: 4px; border-radius: 4px; background: #DCE7E0; overflow: hidden; }
+    #splash .track span {
+      display: block; width: 40%; height: 100%; border-radius: 4px; background: #4A6B5D;
+      animation: slide 1.2s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    #splash b { color: #181D1A; font-size: 1.05rem; }
+    #splash small { font-size: .82rem; opacity: .8; text-align: center; padding: 0 24px; }
+    @keyframes breathe { 50% { transform: scale(1.06); } }
+    @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <div class="logo">📦</div>
+    <b>Inventaris Barang</b>
+    <div class="track"><span></span></div>
+    <small id="splash-msg">Menyiapkan Python di browser…<br>Pembukaan pertama butuh sedikit waktu, selanjutnya lebih cepat.</small>
+  </div>
+  <div id="root"></div>
+
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js";
+
+    mount(
+      {
+        entrypoint: "app.py",
+        files: {
+          "app.py": { url: "./app.py" },
+        },
+        // Folder /mnt disimpan ke IndexedDB → data tetap ada walau halaman di-refresh
+        idbfsMountpoints: ["/mnt"],
+        streamlitConfig: {
+          "theme.base": "light",
+          "theme.primaryColor": "#4A6B5D",
+          "theme.backgroundColor": "#F6FAF6",
+          "theme.secondaryBackgroundColor": "#EAEFEA",
+          "theme.textColor": "#181D1A",
+          "client.toolbarMode": "viewer",
+        },
+      },
+      document.getElementById("root"),
+    );
+
+    // Sembunyikan splash setelah konten aplikasi muncul
+    const splash = document.getElementById("splash");
+    const hide = () => { splash.classList.add("hide"); setTimeout(() => splash.remove(), 500); };
+    const obs = new MutationObserver(() => {
+      if (document.querySelector(".hero, [data-testid='stTabs'], .stTabs")) { obs.disconnect(); hide(); }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => {
+      const msg = document.getElementById("splash-msg");
+      if (msg) msg.innerHTML = "Masih memuat… koneksi lambat bisa butuh hingga 1 menit.";
+    }, 20000);
+  </script>
+</body>
+</html>
