@@ -39,7 +39,7 @@
     <div class="logo">📦</div>
     <b>Inventaris Barang</b>
     <div class="track"><span></span></div>
-    <small id="splash-msg">Tunggu bentar ya…<br>Menyiapkan Python...</small>
+    <small id="splash-msg">Menyiapkan Python di browser…<br>Pembukaan pertama butuh sedikit waktu, selanjutnya lebih cepat.</small>
   </div>
   <div id="root"></div>
 
@@ -58,7 +58,7 @@
         streamlitConfig: {
           "theme.base": "light",
           "theme.primaryColor": "#8C3A4B",
-          "theme.backgroundColor": "#FFF8F7",
+          "theme.backgroundColor": "#FBEFF0",
           "theme.secondaryBackgroundColor": "#F6E9EA",
           "theme.textColor": "#22191A",
           "client.toolbarMode": "viewer",
@@ -76,7 +76,7 @@
     obs.observe(document.body, { childList: true, subtree: true });
     setTimeout(() => {
       const msg = document.getElementById("splash-msg");
-      if (msg) msg.innerHTML = "Bentar ya teman-teman… koneksi lambat bisa butuh hingga 1 menit.";
+      if (msg) msg.innerHTML = "Masih memuat… koneksi lambat bisa butuh hingga 1 menit.";
     }, 20000);
   </script>
 </body>

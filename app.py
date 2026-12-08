@@ -148,17 +148,17 @@ html, body, [class*="st-"], .stApp, button, input, textarea, select{
 [data-testid="stIconMaterial"], [data-testid="stExpanderIcon"], .material-symbols-rounded{ font-family:'Material Symbols Rounded' !important; }
 
 /* ---------- Latar: gradasi lembut statis (ringan, tanpa animasi berat) ---------- */
-.stApp{ background:#FBEFF0; color:var(--md-on-surface); }
-.stApp::before{
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+.stApp{
+  color:var(--md-on-surface);
   background:
     radial-gradient(520px 420px at 12% 8%,  rgba(224,122,142,.42), transparent 70%),
     radial-gradient(560px 460px at 92% 22%, rgba(255,190,170,.45), transparent 70%),
     radial-gradient(620px 520px at 70% 96%, rgba(170,90,120,.34), transparent 70%),
     radial-gradient(480px 400px at 4% 88%,  rgba(255,214,222,.70), transparent 70%),
-    linear-gradient(160deg,#FFF6F5 0%,#FBE7EA 55%,#F4D9DF 100%);
+    linear-gradient(160deg,#FFF6F5 0%,#FBE7EA 55%,#F4D9DF 100%) !important;
 }
-.stApp > header, [data-testid="stAppViewContainer"]{ position:relative; z-index:1; }
+/* wadah bawaan dibuat transparan agar gradasi terlihat (tanpa mengubah tata letak/scroll) */
+[data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"]{ background:transparent !important; }
 header[data-testid="stHeader"]{ background:transparent; }
 #MainMenu, footer{ visibility:hidden; }
 .block-container{ padding-top:2.2rem; padding-bottom:4rem; max-width:760px; }
@@ -254,7 +254,16 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.item-head){
 [data-baseweb="input"]:focus-within, [data-baseweb="select"] > div:focus-within, [data-baseweb="textarea"]:focus-within{
   box-shadow:0 0 0 3px rgba(140,58,75,.20), inset 0 1px 2px rgba(140,58,75,.04); background:rgba(255,255,255,.85) !important;
 }
-[data-testid="stNumberInputContainer"]{ border-radius:14px; }
+/* input angka: satu lapis kaca saja (tanpa kotak ganda di sekitar tombol +/-) */
+[data-testid="stNumberInputContainer"]{
+  border-radius:14px !important; background-color:rgba(255,255,255,.55) !important;
+  border:1px solid rgba(255,255,255,.75) !important; box-shadow:inset 0 1px 2px rgba(140,58,75,.06); overflow:hidden;
+}
+[data-testid="stNumberInputContainer"] [data-baseweb="input"], [data-testid="stNumberInputContainer"] [data-baseweb="base-input"],
+div[data-testid="stNumberInputContainer"] div[data-baseweb="base-input"]{
+  background:transparent !important; background-color:transparent !important; border:none !important; box-shadow:none !important; border-radius:0 !important;
+}
+[data-testid="stNumberInputContainer"]:focus-within{ box-shadow:0 0 0 3px rgba(140,58,75,.20); background-color:rgba(255,255,255,.85) !important; }
 [data-testid="stNumberInput"] button{ background:transparent !important; }
 label p{ font-weight:500; color:var(--md-on-surface-variant); }
 
